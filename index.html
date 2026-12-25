@@ -1,27 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
- <head>       
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARUN | HOME</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arun Kumar J</title>
+<meta name="description" content="Arun Kumar J finds slow, repetitive work, works out the logic and uses AI to build tools that take it over.">
+<meta property="og:title" content="Arun Kumar J: watch the boring part disappear">
+<meta property="og:description" content="Process improvement, logistics and AI-built tools.">
+<meta property="og:image" content="https://tristan-xo.github.io/arun/img/scale.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <section id="home" >
-        <div class="explore-works" style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
-            <a href="about.html">EXPLORE</a>
-        </div>
-        <div class="image-container" >
-            <img src="IMAGES/HOME.jpg" alt="Portfolio Image 1" >
-            <div class="text-container">
-                <h1></h1>
-            </div>
-            <div class="additional-text">
-                <h2></h2>
-            </div>
-        </div>
-    </section>
+<nav aria-label="Main"><a class="me" href="#top">Arun Kumar J</a><button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 8.5v7"/></svg></button><div id="shade"></div><div id="links"><button id="shut" type="button" aria-label="Close menu">✕</button><a href="#work">Work</a><a href="#experience">Experience</a><a href="#ask">Ask</a><a href="#contact">Contact</a><a class="cv" href="PDF/RESUME.pdf">Resume (PDF)</a><button id="motion" type="button" aria-pressed="false">Pause motion</button></div></nav>
+
+<header class="band hero" id="top">
+  <div>
+    <h1>Watch the boring part disappear.</h1>
+    <p>I find slow, repetitive work, figure out the logic, and use AI to build tools that take it over.</p>
+    <p>MBA student in Operations and Finance, open to process improvement and operations roles from May 2027.</p>
+    <p class="go"><a class="btn" href="#work">See my work</a><a class="btn line" href="PDF/RESUME.pdf">Resume (PDF)</a></p>
+  </div>
+  <div class="auto">
+    <ul id="raw"></ul>
+    <table><thead><tr><th>Box</th><th>Port</th><th>Weight</th></tr></thead><tbody id="clean"></tbody></table>
+    <form id="tidy"><label for="mess">Your turn: type a messy line</label><div><input id="mess" maxlength="60" autocomplete="off" placeholder="bx 207..goa 640kg"><button>Clean it</button></div></form>
+    <p class="s">Made-up data. A small demo that follows fixed rules.</p>
+  </div>
+</header>
+
+<main>
+<section class="band lab" id="work">
+  <div class="labtop"><div><h2>Do my job for a minute.</h2><p>This is the thinking behind my shipping bill checker at Allcargo Global. Try each step, or let it run.</p></div><button type="button" class="auto-run" id="show">Do it for me</button></div>
+  <div class="flow" id="flow"></div>
+  <div class="bench"><h3 id="ask1"></h3><div id="step"></div><div id="view"></div></div>
+  <p class="s">Simplified, with made-up bills. The real tool reads scanned bills and checks dates, packages, weights, HS codes, descriptions, container and seal numbers.</p>
+</section>
+
+<section id="ba" class="wipe" aria-label="Before and after: the daily report">
+  <div class="side man"><div><h2>Read. Retype. Check. Repeat.</h2><p>10–15 minutes, every day</p></div><i></i><i></i><i></i></div>
+  <div class="side fut"><div><h2>Find the rules. Build the tool.</h2><p>Same report, under 1 minute</p></div></div>
+  <span class="bar" aria-hidden="true"></span>
+  <input type="range" id="wipe" min="4" max="96" value="50" aria-label="Slide between the manual and the automated way">
+</section>
+<section class="band factory" id="factory">
+  <h2>Same thinking, different jobs.</h2>
+  <div class="tabs" id="jobs"></div>
+  <div class="fac" aria-hidden="true"><div class="half in"><div class="trk"></div></div><div class="half out"><div class="trk"></div></div><div class="belt"><i></i></div><div class="mach"><svg viewBox="0 0 300 270"><defs><linearGradient id="wh" x2="1"><stop offset="0" stop-color="#d5d8cf"/><stop offset="0.12" stop-color="#fff"/><stop offset="0.75" stop-color="#f1f2eb"/><stop offset="1" stop-color="#cdd0c6"/></linearGradient><linearGradient id="sd" x2="1"><stop offset="0" stop-color="#b9bdb2"/><stop offset="1" stop-color="#989d92"/></linearGradient><linearGradient id="lv" x2="0" y2="1"><stop offset="0" stop-color="#e6ff7a"/><stop offset="0.5" stop-color="#d2f531"/><stop offset="1" stop-color="#a5c81a"/></linearGradient><linearGradient id="st" x2="1"><stop offset="0" stop-color="#70767a"/><stop offset="0.3" stop-color="#f6f8f8"/><stop offset="0.6" stop-color="#b9bfc1"/><stop offset="1" stop-color="#666c70"/></linearGradient><linearGradient id="dk" x2="0" y2="1"><stop offset="0" stop-color="#34372f"/><stop offset="0.25" stop-color="#171915"/><stop offset="1" stop-color="#0c0d0b"/></linearGradient><radialGradient id="btn" cx=".35" cy=".3"><stop stop-color="#ff9d7c"/><stop offset="1" stop-color="#c22a0c"/></radialGradient><radialGradient id="gr" cx=".35" cy=".3"><stop stop-color="#f1ffb0"/><stop offset="1" stop-color="#8bab10"/></radialGradient></defs><g transform="translate(-16 22)"><g class="puff" fill="#fff"><circle cx="72" cy="24" r="8"/><circle cx="76" cy="22" r="10"/><circle cx="74" cy="24" r="7"/></g></g><rect x="46" y="50" width="20" height="46" rx="0" fill="url(#st)" stroke="#3c4039" stroke-width="1.4"/><rect x="41" y="46" width="30" height="9" rx="3" fill="url(#dk)" stroke="#3c4039" stroke-width="1.4"/><g transform="translate(172 22)"><g class="puff" fill="#fff"><circle cx="72" cy="24" r="8"/><circle cx="76" cy="22" r="10"/><circle cx="74" cy="24" r="7"/></g></g><rect x="234" y="50" width="20" height="46" rx="0" fill="url(#st)" stroke="#3c4039" stroke-width="1.4"/><rect x="229" y="46" width="30" height="9" rx="3" fill="url(#dk)" stroke="#3c4039" stroke-width="1.4"/><rect x="142" y="66" width="16" height="30" rx="0" fill="url(#st)" stroke="#3c4039" stroke-width="1.4"/><rect x="78" y="10" width="144" height="58" rx="7" fill="#8f948a" stroke="#3c4039" stroke-width="1.4"/><rect x="82" y="14" width="136" height="50" rx="4" fill="url(#dk)" stroke="#3c4039" stroke-width="1.4"/><text id="who" x="150" y="42" text-anchor="middle" font-size="30" font-weight="700" fill="#fff"></text><text id="how" x="150" y="58" text-anchor="middle" font-size="16" font-weight="500" fill="#d8ff3e"></text><path d="M82 14h57l-25 50H82z" fill="#fff" opacity=".07"/><path d="M16 116h26v92h-26zM258 116h26v92h-26z" fill="url(#sd)" stroke="#3c4039" stroke-width="1.4"/><rect x="10" y="110" width="14" height="104" rx="4" fill="url(#dk)" stroke="#3c4039" stroke-width="1.4"/><rect x="276" y="110" width="14" height="104" rx="4" fill="url(#dk)" stroke="#3c4039" stroke-width="1.4"/><path d="M36 106q0-14 14-14h200q14 0 14 14v156H36z" fill="url(#wh)" stroke="#3c4039" stroke-width="1.4"/><rect x="50" y="104" width="200" height="64" rx="7" fill="#8f948a" stroke="#3c4039" stroke-width="1.4"/><rect x="54" y="108" width="192" height="56" rx="4" fill="#20231e" stroke="#3c4039" stroke-width="1.4"/><g class="reel "><circle cx="74" cy="136" r="15.8" fill="#d2f531" stroke="#d2f531" stroke-width="6.32" stroke-dasharray="4.964 4.964"/><circle cx="74" cy="136" r="11.376" fill="#fff" fill-opacity=".45"/><path d="M64.52 136h18.96M74 126.52v18.96" stroke="#4c5049" stroke-width="3.16"/><circle cx="74" cy="136" r="3.476" fill="#111210"/></g><g class="reel rev"><circle cx="112" cy="136" r="15.8" fill="#ff7a47" stroke="#ff7a47" stroke-width="6.32" stroke-dasharray="4.964 4.964"/><circle cx="112" cy="136" r="11.376" fill="#fff" fill-opacity=".45"/><path d="M102.52 136h18.96M112 126.52v18.96" stroke="#4c5049" stroke-width="3.16"/><circle cx="112" cy="136" r="3.476" fill="#111210"/></g><g class="reel "><circle cx="150" cy="136" r="15.8" fill="#d2f531" stroke="#d2f531" stroke-width="6.32" stroke-dasharray="4.964 4.964"/><circle cx="150" cy="136" r="11.376" fill="#fff" fill-opacity=".45"/><path d="M140.52 136h18.96M150 126.52v18.96" stroke="#4c5049" stroke-width="3.16"/><circle cx="150" cy="136" r="3.476" fill="#111210"/></g><g class="reel rev"><circle cx="188" cy="136" r="15.8" fill="#ff7a47" stroke="#ff7a47" stroke-width="6.32" stroke-dasharray="4.964 4.964"/><circle cx="188" cy="136" r="11.376" fill="#fff" fill-opacity=".45"/><path d="M178.52 136h18.96M188 126.52v18.96" stroke="#4c5049" stroke-width="3.16"/><circle cx="188" cy="136" r="3.476" fill="#111210"/></g><g class="reel "><circle cx="226" cy="136" r="15.8" fill="#d2f531" stroke="#d2f531" stroke-width="6.32" stroke-dasharray="4.964 4.964"/><circle cx="226" cy="136" r="11.376" fill="#fff" fill-opacity=".45"/><path d="M216.52 136h18.96M226 126.52v18.96" stroke="#4c5049" stroke-width="3.16"/><circle cx="226" cy="136" r="3.476" fill="#111210"/></g><path d="M60 108h34l-24 56h-10z" fill="#fff" opacity=".12"/><rect x="36" y="178" width="228" height="12" rx="0" fill="url(#lv)" stroke="#3c4039" stroke-width="1.4"/><circle cx="76" cy="224" r="22" fill="url(#st)" stroke="#3c4039" stroke-width="1.4"/><circle cx="76" cy="224" r="19" fill="#fff" /><path d="M65 230.6a12.76 12.76 0 0 1 6.6 -17.6" fill="none" stroke="#9cc014" stroke-width="2.6" stroke-linecap="round"/><path d="M80.4 213a12.76 12.76 0 0 1 6.6 17.6" fill="none" stroke="#ff5a1f" stroke-width="2.6" stroke-linecap="round"/><path class="tick" d="M76 224v-12.100000000000001" stroke="#111210" stroke-width="1.8"/><circle cx="76" cy="224" r="1.8" fill="#111210" /><circle cx="120" cy="216" r="8" fill="url(#btn)" stroke="#3c4039" stroke-width="1.4"/><circle cx="142" cy="216" r="8" fill="url(#gr)" stroke="#3c4039" stroke-width="1.4"/><circle cx="164" cy="216" r="8" fill="#ffd23e" stroke="#3c4039" stroke-width="1.4"/><path d="M114 238h56" fill="none" stroke="#4c5049" stroke-width="5" stroke-linecap="round"/><path d="M190 212h52" fill="none" stroke="#6d7269" stroke-width="2.6" stroke-linecap="round"/><path d="M190 219h52" fill="none" stroke="#6d7269" stroke-width="2.6" stroke-linecap="round"/><path d="M190 226h52" fill="none" stroke="#6d7269" stroke-width="2.6" stroke-linecap="round"/><path d="M190 233h52" fill="none" stroke="#6d7269" stroke-width="2.6" stroke-linecap="round"/><path d="M190 240h52" fill="none" stroke="#6d7269" stroke-width="2.6" stroke-linecap="round"/><rect x="50" y="258" width="24" height="10" rx="3" fill="url(#dk)" stroke="#3c4039" stroke-width="1.4"/><rect x="226" y="258" width="24" height="10" rx="3" fill="url(#dk)" stroke="#3c4039" stroke-width="1.4"/></svg></div></div>
+  <div class="job" id="job" aria-live="polite"></div>
+</section>
+
+<section class="band exp" id="experience">
+  <div><h2>Experience</h2><ol>
+    <li><h3>Intern, Allcargo Global</h3><p>Dec 2026 to now. Used AI to build two standalone tools, for the stuffing report and for shipping bills. Both run without AI.</p></li>
+    <li><h3>Strategist (part-time), FOCOF</h3><p>Jul 2026 to now. Plan and review content, lead idea discussions, and agree deliverables and cost with clients.</p></li>
+    <li><h3>Intern, Logisteed India</h3><p>Jul 2026. Import-export documents, customs clearance, air and sea freight, billing.</p></li>
+    <li><h3>Intern, TVS Training and Services</h3><p>Aug 2024. Electric vehicle motors and batteries.</p></li></ol></div>
+  <div><h2>Education</h2><ol>
+    <li><h3>MBA, Operations and Finance</h3><p>University of Madras, 2025 to 2027. Class Representative and EDGE Club member.</p></li>
+    <li><h3>B.E., Mechanical Engineering</h3><p>Government College of Engineering, Tirunelveli, 2021 to 2025. CGPA 7.41.</p></li></ol>
+    <h2>Skills</h2><ol>
+    <li><p>Process improvement, workflow analysis, planning, logistics documents</p></li>
+    <li><p>Excel (intermediate), Power BI (beginner), ChatGPT, Claude, Canva, Figma</p></li>
+    <li><p>Tamil (fluent), English (advanced), Hindi (intermediate)</p></li></ol></div>
+</section>
+
+<section class="band built">
+  <h2>Things I’ve helped build by hand</h2>
+  <div class="shots">
+    <figure class="wide"><img src="img/scale.jpg" loading="lazy" alt="Prototype ration shop scale with a round blue 3D-printed tray"><figcaption><b>Smart scale for ration shops.</b> It sends the weight straight to the billing machine, so nobody has to type it. Our team placed 24th of about 15,000 at Niral Thiruvizha 2.0.</figcaption></figure>
+    <figure><img src="img/caliper.jpg" loading="lazy" alt="Orange and pink 3D-printed vernier caliper parts on hand-drawn sketches"><figcaption><b>3D-printed vernier caliper.</b> A simpler, cheaper design made in Fusion 360.</figcaption></figure>
+    <figure><img src="img/cooler.jpg" loading="lazy" alt="Circuit boards and a lit display beside a laptop"><figcaption><b>Automatic cooler for gaming laptops.</b> It reads the laptop’s temperature, starts cooling at 55°C and stops at 35°C. A small screen shows the status.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band ask" id="ask">
+  <h2>Ask my portfolio.</h2>
+  <div class="chat"><div id="log" role="log" tabindex="0" aria-label="Conversation"></div><div class="tabs" id="qs"></div>
+  <form id="say"><label for="q" class="s">Or type a question</label><div><input id="q" maxlength="120" autocomplete="off"><button>Ask</button></div></form>
+  <p class="s">Prepared answers based on my resume, not live AI.</p></div>
+</section>
+</main>
+
+<footer class="band" id="contact"><h2>What does your team still do by hand?</h2><p class="go"><a class="btn" href="mailto:arunkumar.mech.er@gmail.com">arunkumar.mech.er@gmail.com</a><a class="btn line" href="https://www.linkedin.com/in/arunqmar/">LinkedIn</a><a class="btn line" href="PDF/RESUME.pdf">Resume (PDF)</a></p></footer>
+<script src="script.js"></script>
+<script src="lab.js"></script>
 </body>
 </html>
