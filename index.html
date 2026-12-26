@@ -29,10 +29,13 @@
     <p>MBA student in Operations and Finance, open to process improvement and operations roles from May 2027.</p>
     <p class="go"><a class="btn" href="#work">See my work</a><a class="btn line" href="PDF/RESUME.pdf">Resume (PDF)</a></p>
   </div>
-  <div class="auto">
-    <h2 class="cap">A messy note</h2><ul id="raw"></ul>
-    <h2 class="cap">A neat table</h2><table><thead><tr><th>Box</th><th>Port</th><th>Weight</th></tr></thead><tbody id="clean"></tbody></table>
-    <form id="tidy"><label for="mess">Your turn: write a messy line</label><div><input id="mess" maxlength="60" autocomplete="off" placeholder="bx 207..goa 640kg"><button>Clean it</button></div></form>
+  <div class="demo">
+    <div class="set" id="set">
+      <div class="sheet neat"><h2 class="cap">A neat table</h2><table><thead><tr><th>Box</th><th>Port</th><th>Weight</th></tr></thead><tbody id="clean"></tbody></table></div>
+      <div class="sheet messy"><h2 class="cap">A messy note</h2><ul id="raw"></ul></div>
+    </div>
+    <button type="button" class="flip" id="flip">Peel off the messy note</button>
+    <form id="tidy"><label for="mess">Your turn: write a messy line</label><div><input id="mess" maxlength="40" autocomplete="off" placeholder="bx 207..goa 640kg"><button>Clean it</button></div></form>
     <p class="s">A small demo with made-up data.</p>
   </div>
 </header>
@@ -59,18 +62,18 @@
 </section>
 
 <section class="band exp" id="experience">
-  <div><h2>Experience</h2><ol>
-    <li><h3>Intern, Allcargo Global</h3><p>Dec 2026 to now. Used AI to build two standalone tools, for the stuffing report and for shipping bills. Both run without AI.</p></li>
-    <li><h3>Strategist (part-time), FOCOF</h3><p>Jul 2026 to now. Plan and review content, lead idea discussions, and agree deliverables and cost with clients.</p></li>
-    <li><h3>Intern, Logisteed India</h3><p>Jul 2026. Import-export documents, customs clearance, air and sea freight, billing.</p></li>
-    <li><h3>Intern, TVS Training and Services</h3><p>Aug 2024. Electric vehicle motors and batteries.</p></li></ol></div>
-  <div><h2>Education</h2><ol>
-    <li><h3>MBA, Operations and Finance</h3><p>University of Madras, 2025 to 2027. Class Representative and EDGE Club member.</p></li>
-    <li><h3>B.E., Mechanical Engineering</h3><p>Government College of Engineering, Tirunelveli, 2021 to 2025. CGPA 7.41.</p></li></ol>
-    <h2>Skills</h2><ol>
-    <li><p>Process improvement, workflow analysis, planning, logistics documents</p></li>
-    <li><p>Excel (intermediate), Power BI (beginner), ChatGPT, Claude, Canva, Figma</p></li>
-    <li><p>Tamil (fluent), English (advanced), Hindi (intermediate)</p></li></ol></div>
+  <h2>Experience</h2><ol>
+    <li><span class="when">Dec 2026 to now</span><div><h3>Intern, Allcargo Global</h3><p>Used AI to build two standalone tools, for the stuffing report and for shipping bills. Both run without AI.</p></div></li>
+    <li><span class="when">Jul 2026 to now</span><div><h3>Strategist (part-time), FOCOF</h3><p>Plan and review content, lead idea discussions, and agree deliverables and cost with clients.</p></div></li>
+    <li><span class="when">Jul 2026</span><div><h3>Intern, Logisteed India</h3><p>Import-export documents, customs clearance, air and sea freight, billing.</p></div></li>
+    <li><span class="when">Aug 2024</span><div><h3>Intern, TVS Training and Services</h3><p>Electric vehicle motors and batteries.</p></div></li></ol>
+  <h2>Education</h2><ol>
+    <li><span class="when">2025 to 2027</span><div><h3>MBA, Operations and Finance</h3><p>University of Madras. Class Representative and EDGE Club member.</p></div></li>
+    <li><span class="when">2021 to 2025</span><div><h3>B.E., Mechanical Engineering</h3><p>Government College of Engineering, Tirunelveli. CGPA 7.41.</p></div></li></ol>
+  <h2>Skills</h2><ol class="skills">
+    <li><span class="when">Work</span><p>Process improvement, workflow analysis, planning, logistics documents</p></li>
+    <li><span class="when">Tools</span><p>Excel (intermediate), Power BI (beginner), ChatGPT, Claude, Canva, Figma</p></li>
+    <li><span class="when">Languages</span><p>Tamil (fluent), English (advanced), Hindi (intermediate)</p></li></ol>
 </section>
 
 <section class="band built">

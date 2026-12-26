@@ -95,3 +95,62 @@ th{color:var(--mute);font-size:14px}td{color:var(--ink);border-color:var(--line)
 footer{background:var(--lime)}
 @media(max-width:700px){#menu i{background:var(--ink)}#links{background:#fff;border-left:1px solid var(--line)}#links a{border-color:var(--line)}.cv{color:inherit}}
 @media(max-width:560px){.wipe{height:240px}.bench{margin-inline:-8px}}
+
+/* Draft 3: the live look, with parts chosen from drafts 1 and 2 */
+:root{--pale:#f0fbc2;--pen:#2f55c4;--edge:#b9bdae}
+
+/* 1. Two sheets that swap places */
+.hero{overflow:clip}.set{display:grid;cursor:pointer;margin:0 20px 0 0}.sheet{grid-area:1/1;z-index:1;padding:24px 28px 28px;border:1px solid var(--edge);border-radius:12px;transform:translate(16px,18px) rotate(2.4deg)}.set[data-front=messy] .messy,.set[data-front=neat] .neat{z-index:2;transform:none;box-shadow:0 12px 32px #0000000f}.neat{background:#fff}.messy{background:#eaf0fd}.sheet .cap{margin-bottom:10px}
+.messy #raw{background:none;border-radius:0;margin:0;padding:0;min-height:0;font:24px/47px Kalam,cursive}#raw li{border-bottom:1px solid #b9c8ea;white-space:nowrap;overflow:hidden}#raw li:nth-child(even){padding-left:14px}#raw li:nth-child(3){padding-left:34px}.neat th{height:28px}
+.flip{display:block;margin:32px 0 0;padding:8px 0;min-height:44px;background:none;border:0;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:5px}.demo form{margin-top:4px}.demo .s{margin-top:12px}
+
+/* 2. Bill demo from draft 1, live text */
+.pen{overflow:visible;fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.pen path{stroke-dasharray:1}.pen.draw path{animation:pen .5s cubic-bezier(.22,1,.36,1)}@keyframes pen{from{stroke-dashoffset:1}}.still .pen path{animation:none!important}
+.ringed{position:relative;display:inline-block}.pen-ring{position:absolute;left:-18px;top:50%;width:calc(100% + 36px);transform:translateY(-50%) scaleY(1.12);pointer-events:none}.noted{display:inline-flex;align-items:center;gap:8px;font-weight:700;line-height:1.15;vertical-align:middle}.noted .pen{flex:none;width:24px;height:24px}.bench td .noted>span{white-space:normal}
+.lab .auto-run,.lab .next,.bench td button{border-radius:10px}.flow{gap:0 32px;margin:40px 0 24px}.flow button{padding:16px}.flow button+button:before{width:33px}.flow .done{border-color:var(--edge)}.flow .done+button:before{background:var(--edge)}.flow .done b:after,.rules [aria-pressed=true]:after{content:"";display:inline-block;width:14px;height:7px;margin:0 0 4px 10px;border:solid var(--pen);border-width:0 0 2.5px 2.5px;rotate:-48deg}.flow [aria-current] b:after{display:none}
+.bench{grid-template-columns:.8fr 1.2fr;gap:24px 48px;padding:40px;min-height:464px}#view table{background:#fff;border-radius:4px;box-shadow:0 1px 2px #0000000d}#view th{height:36px}.bench td{height:56px}#view td:first-child,#view th:first-child{padding-left:16px}.bench .yes,.bench .no,.bench .who{background:none}
+.rules button{position:relative;padding:8px 48px 8px 16px;border-radius:10px}.rules [aria-pressed=true]{background:#fff;border-color:var(--ink)}.rules [aria-pressed=true]:after{position:absolute;right:18px;top:50%;width:16px;height:8px;margin:-8px 0 0}.tool{box-shadow:none}.tool .on:before{content:"";background:none;border:0;border-left:2.5px solid var(--pen);border-bottom:2.5px solid var(--pen);border-radius:0;width:16px;height:8px;margin:-8px 6px 0;rotate:-48deg}
+
+/* 3. and 7. Lime becomes the pale colour from the top */
+.fut,footer{background:var(--pale)}.wipe{border-block:1px solid var(--line)}
+
+/* 4. Rectangular choices and one joined box */
+.tabs button,.chat .tabs button{border-radius:4px;border:1.5px solid var(--ink)}.job{gap:0;border:1.5px solid var(--ink);background:#fff}.job>div{padding:20px 24px 24px}.job>div+div{border-left:1px solid var(--edge)}
+
+/* 5. Experience laid out as in draft 2 */
+.exp{grid-template-columns:1fr 3fr;gap:56px 48px}.exp h2{padding-top:8px;font-size:clamp(28px,3vw,38px)}.exp ol,.exp>ol:last-child{margin:0;border-top:1.5px solid var(--ink)}.exp li{display:grid;grid-template-columns:150px 1fr;gap:24px;border:0;border-bottom:1px solid var(--line)}.when{font:19px/1.5 Kalam,cursive;color:#35508f}.exp li div p{max-width:62ch}
+
+/* 6. Questions as in draft 2, in black */
+.chat{background:#fff;border:1.5px solid var(--ink);border-radius:4px;padding:28px}#log{display:block;height:190px;margin-bottom:20px}#log p,#log p:first-child{max-width:none;margin:0 0 12px;padding:4px 0 14px;background:none;border-radius:0;border-bottom:1px solid var(--line)}#log .u,#log .u:first-child{font:23px/1.4 Kalam,cursive;background:none;color:var(--ink);border:0;margin:0;padding:0}.chat form{margin-top:24px}.chat form>div{align-items:end;gap:12px}.chat form input{border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:4px 2px;background:none;font:22px Kalam,cursive}.chat form button{border-radius:4px}
+
+@media(max-width:820px){.bench,.exp{grid-template-columns:1fr}.bench{min-height:0;gap:20px;padding:24px}.flow{gap:12px}.job>div+div{border-left:0;border-top:1px solid var(--edge)}.exp{gap:12px}.exp ol{margin-bottom:36px}.set{margin-right:24px}}
+@media(max-width:560px){.sheet{padding:18px 18px 22px}.messy #raw{font-size:22px;line-height:46px}.bench{padding:20px 12px}#view td:first-child,#view th:first-child{padding-left:8px!important}.bench td button{padding:4px 8px}.pen-ring{left:-9px;width:calc(100% + 18px);transform:translateY(-50%) scaleY(1.3)}.noted{gap:2px;font-size:14px}.noted .pen{width:18px;height:18px}.exp li{grid-template-columns:1fr;gap:0}.chat{padding:20px 16px}}
+
+/* While "Show me" runs, a line under the current step shows its 5 seconds */
+.auto-on [aria-current]{overflow:hidden}.auto-on [aria-current]:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ink);transform-origin:0 50%;animation:step 5s linear both}@keyframes step{from{transform:scaleX(0)}}.still .auto-on [aria-current]:after{display:none}
+/* Ask: heading on the left, box on the right */
+@media(min-width:821px){.ask{display:grid;grid-template-columns:1fr 1.9fr;gap:32px 48px;text-align:left}.chat{width:100%;margin:0}}
+/* Ask: more room, as in draft 1 */
+.ask{padding-block:96px}.chat{padding:40px}#log{height:250px;margin-bottom:32px;padding-right:12px}#log p,#log p:first-child{padding:8px 0 24px;margin-bottom:24px}#log .u,#log .u:first-child{padding:0;margin:0}.chat .tabs{gap:12px}.chat .tabs button{padding:10px 18px;min-height:48px}.chat form{margin-top:40px}.chat form>div{margin-top:12px;gap:20px}.chat>.s{margin-top:24px}
+@media(min-width:821px){.ask{gap:32px 64px;grid-template-columns:1fr 2fr}}
+@media(max-width:820px){.ask{padding-block:64px}.chat{margin-top:40px}}
+@media(max-width:560px){.chat{padding:28px 20px}#log{height:270px;margin-bottom:24px}.chat form{margin-top:32px}}
+
+/* The phone menu slides only when opened or closed, never when the screen width changes */
+#links{transition:none}body.closing:not(.still) #links{transition:transform .25s,visibility 0s .25s}
+@media(prefers-reduced-motion:reduce){body.closing #links{transition:none!important}}
+#log{scrollbar-width:thin;scrollbar-color:#c4c7bb transparent}
+
+/* One button for the whole site, taken from "Stuffing report".
+   Outline is the normal button. Black fill is the main action or the selected choice. */
+.go .btn,nav #motion,.demo .flip,.demo form button,.lab .auto-run,.lab .next,.bench td button,.tabs button,.chat .tabs button,.chat form button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border:1.5px solid var(--ink);border-radius:4px;background:none;color:var(--ink);font-size:16px;font-weight:500;line-height:1.25;text-decoration:none}
+.go .btn:not(.line),.demo form button,.lab .next,.tabs [aria-pressed=true],.chat form button{background:var(--ink);color:#fff}
+nav #motion,.bench td button{min-height:40px;padding:6px 14px}.demo .flip{margin-top:36px}
+.flow button,.flow .done,.rules button,.rules [aria-pressed=true]{border:1.5px solid var(--ink);border-radius:4px}
+.flow [aria-current]{background:var(--ink);color:#fff}.flow [aria-current] *{color:inherit}.auto-on [aria-current]:after{background:var(--lime)}
+.flow button+button:before,.flow .done+button:before{background:var(--ink)}
+.demo form input{border:1.5px solid var(--ink);border-radius:4px}
+/* Boxes and photos share the same corner */
+.sheet,.bench,.brief,.tool,.job,.chat,.built img{border-radius:4px}.sheet,.tool{border:1.5px solid var(--ink)}
+@media(max-width:560px){.bench td button{padding:4px 8px;font-size:14px}}
+.flow button[aria-current]{border-color:var(--ink)}.flow button[aria-current] span,.flow button[aria-current] b{color:#fff}.demo .flip{margin-bottom:20px}

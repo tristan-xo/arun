@@ -17,31 +17,46 @@ function tidy(line) {
   return [box && box.replace(/,/g, ''), port, weight && Number(weight.replace(/,/g, '')).toLocaleString('en-IN') + ' kg'];
 }
 const sample = ['bx 101 / chennai...1240KG', 'BOX102 mumbai  860 kgs', 'no.103-Kochi-2115', '104 , CHENNAI ,975 k'];
-let lines = [...sample], done = still ? 4 : 1, own = 0;
-function paint(fresh) {
-  $('#raw').replaceChildren(...lines.map((l, i) => el('li', l, i < done ? 'x' : '')));
-  $('#clean').replaceChildren(...lines.map((l, i) => {
-    const tr = document.createElement('tr');
-    for (const v of i < done ? tidy(l) : ['', '', '']) {
-      const td = document.createElement('td');
-      if (v === null) td.className = 'ask';
-      if (i === fresh) td.append(el('span', v === null ? 'Check by hand' : v)); else td.textContent = v === null ? 'Check by hand' : v;
-      tr.append(td);
-    }
-    return tr;
-  }));
+let lines = [...sample], front = 'messy', busy = false;
+function paint() {
+  $('#raw').replaceChildren(...lines.map(l => el('li', l)));
+  $('#clean').replaceChildren(...lines.map(l => { const tr = document.createElement('tr'); tr.append(...tidy(l).map(v => el('td', v === null ? 'Check by hand' : v, v === null ? 'ask' : ''))); return tr; }));
+}
+/* The front sheet peels off and goes to the back of the set */
+function show(which) {
+  if (busy || which === front) return;
+  const top = $(`.${front}`), set = $('#set');
+  const done = () => { front = which; set.dataset.front = which; $('#flip').textContent = which === 'neat' ? 'Bring back the messy note' : 'Peel off the messy note'; };
+  if (still) return done();
+  busy = true;
+  const off = 'translate(34%,-9%) rotate(11deg)';
+  top.animate([{ transform: 'none' }, { transform: off }], { duration: 420, easing: 'cubic-bezier(.5,0,.8,.6)' }).onfinish = () => {
+    done();
+    top.animate([{ transform: off }, {}], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => { busy = false; };
+  };
 }
 paint();
-setInterval(() => {
-  if (still || own || $('#top').classList.contains('off')) return;
-  done = (done + 1) % 7;
-  if (done < 5) paint(done - 1);
-}, 1100);
+$('#set').dataset.front = 'messy';
+/* Swap every 5 seconds, but not while paused, out of view or while someone is typing */
+const other = () => front === 'messy' ? 'neat' : 'messy';
+let swap;
+function loop() {
+  clearTimeout(swap);
+  swap = setTimeout(() => {
+    if (!still && !document.hidden && !$('#top').classList.contains('off') && document.activeElement !== $('#mess')) show(other());
+    loop();
+  }, 5000);
+}
+$('#flip').onclick = $('#set').onclick = () => { show(other()); loop(); };
+if (still) show('neat');
+loop();
 $('#tidy').onsubmit = e => {
   e.preventDefault();
-  const v = $('#mess').value.trim() || $('#mess').placeholder;
-  own = 1; lines = [v, ...lines].slice(0, 4); done = 4; paint(0);
-  $('#mess').value = '';
+  lines = [$('#mess').value.trim() || $('#mess').placeholder, ...lines].slice(0, 4);
+  paint(); $('#mess').value = ''; $('#mess').blur(); loop();
+  if (still) return show('neat');
+  const wait = front === 'messy' && !busy ? 700 : 1700;
+  show('messy'); setTimeout(() => { show('neat'); loop(); }, wait);
 };
 
 /* Before and after */
@@ -95,6 +110,10 @@ $('#say').onsubmit = e => {
 /* Phone menu: a drawer from the right */
 const small = matchMedia('(max-width:700px)');
 function drawer(open) {
+  if (!open && document.body.classList.contains('menu')) {
+    document.body.classList.add('closing');
+    setTimeout(() => document.body.classList.remove('closing'), 300);
+  }
   document.body.classList.toggle('menu', open);
   $('#menu').setAttribute('aria-expanded', open);
   all('body > header, main, footer').forEach(x => { x.inert = open; });
