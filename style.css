@@ -74,3 +74,24 @@ nav{min-height:56px}#menu{display:grid;gap:5px;place-content:center;width:46px;h
 .puff circle{opacity:0;animation:puff 2.8s ease-out infinite}.puff circle:nth-child(2){animation-delay:.9s}.puff circle:nth-child(3){animation-delay:1.8s}@keyframes puff{0%{opacity:0;transform:none}20%{opacity:.75}to{opacity:0;transform:translate(8px,-26px)}}
 @media(max-width:700px){.factory .mach,.card .mach{bottom:0;height:auto}.fac{--b:80px;--p:100px;--h:60px;--top:48px;height:190px}.mach{width:200px;height:auto;bottom:0}.trk i{font-size:12.5px;padding:14px 2px 2px}}
 .shots img[src*=cooler]{object-position:12% 50%}
+
+/* Lighter version: white space first, lime as the accent, no code styling */
+:root{--soft:#f5f6f1;--line:#dcdfd4;--mute:#565a4e}
+body,.trk i{font-family:Figtree,Arial,sans-serif}body{background:#fff}h1,h2{letter-spacing:-.025em;font-weight:700}h1{font-size:clamp(42px,5.4vw,70px)}h2,.exp h2{font-size:clamp(28px,3.3vw,42px)}
+.band{padding-block:clamp(48px,6vw,84px)}.s{opacity:1;color:var(--mute)}
+nav{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}nav a:hover{color:inherit;text-decoration:underline;text-decoration-color:#a9cc1c;text-decoration-thickness:3px;text-underline-offset:6px}nav button{color:var(--ink);border-color:#a5a99b}#menu{color:var(--ink)}
+.hero{background:#f0fbc2;min-height:min(82vh,700px)}
+.auto{background:#fff;color:var(--ink);box-shadow:0 18px 50px #5a6b1424}.cap{font-size:15px;letter-spacing:0;line-height:1.3;font-weight:600;color:var(--mute);margin:0 0 6px}
+#raw{font:18px/30px Kalam,cursive;color:#35508f;background:repeating-linear-gradient(#0000 0 29px,#cfdcf0 29px 30px),#fbfcff;border-radius:8px;padding:0 14px;min-height:120px;margin-bottom:20px}#raw .x{opacity:.5;text-decoration-color:#35508f}
+th{color:var(--mute);font-size:14px}td{color:var(--ink);border-color:var(--line);font-weight:600;height:40px}td.ask{color:#9a5200}form input{font-family:inherit;border-color:#8d9184}
+.lab{background:#fff;color:var(--ink)}.auto-run{color:var(--ink);border-color:var(--ink)}.auto-run:hover{background:var(--ink);color:#fff}
+.flow{margin:32px 0 20px}.flow button{background:#fff;color:var(--ink);border:1px solid #b9bdae}.flow b{font-size:19px}.flow span{color:var(--mute)}.flow button+button:before{height:1px;background:#b9bdae}.flow .done{border-color:#8fae12}.flow .done+button:before{background:#8fae12}.flow [aria-current]{background:var(--lime);border-color:var(--lime)}
+.bench{background:var(--soft);min-height:420px}.bench h3{font-size:clamp(23px,2.3vw,30px)}.bench td button{border-width:1px}.rules button{border-width:1px;border-color:#a5a99b}.bench .pickrow:hover{background:#e9ebe1}.brief{background:#fff;border-radius:12px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 12px 32px #1112100f}.tool>b{font-size:22px}.tool ul{list-style:none;margin:14px 0 0;padding:0}.tool li{display:flex;align-items:center;gap:14px;min-height:52px;border-top:1px solid var(--line);color:#767a6d;transition:color .3s}.tool li:before{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #a5a99b;display:grid;place-items:center;font-weight:700}.tool .on{color:var(--ink);font-weight:600}.tool .on:before{content:"✓";background:var(--lime);border-color:var(--lime)}
+.wipe{height:290px}.man{background:#f3f0e8;color:#5a5346;font-family:Kalam,cursive}.man h2{letter-spacing:0;font-weight:400;max-width:9ch}.man i{background:repeating-linear-gradient(#fff 0 16px,#dfdacd 16px 17px);border-color:#dfdacd}.fut{background:var(--lime);color:var(--ink)}.bar{background:var(--ink);width:2px;margin-left:-1px}.bar:after{background:var(--ink);color:#fff}
+.factory{background:var(--soft)}.tabs button{border-width:1px}.puff{fill:#d3d7c8}.job h3{font-size:22px}
+.exp{background:#fff;color:var(--ink)}.exp h2{color:var(--ink)}.exp li{border-color:var(--line)}.exp li h3{font-size:20px}.exp li h3+p{color:var(--mute)}.exp ol{margin:14px 0 36px}
+.built{background:var(--soft)}.ask{background:#fff}.chat{background:var(--soft);margin-top:24px}#log{height:220px}#log p{background:#fff}#log .u,.chat form button{background:var(--ink);color:#fff}.chat .tabs button{color:var(--ink)}.chat .tabs button:hover{color:#fff}
+footer{background:var(--lime)}
+@media(max-width:700px){#menu i{background:var(--ink)}#links{background:#fff;border-left:1px solid var(--line)}#links a{border-color:var(--line)}.cv{color:inherit}}
+@media(max-width:560px){.wipe{height:240px}.bench{margin-inline:-8px}}
