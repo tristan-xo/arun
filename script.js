@@ -128,10 +128,20 @@ const tool = $('#tool'), clip = $('#tool video');
 for (const b of document.querySelectorAll('[data-clip]')) b.onclick = () => {
   $('#tool-name').textContent = b.dataset.name; $('#tool-note').textContent = b.dataset.note;
   const src = `video/${b.dataset.clip}${matchMedia('(max-width:560px)').matches ? '-phone' : ''}.mp4`;
-  if (clip.getAttribute('src') !== src) clip.src = src;
+  if (clip.dataset.src !== src) { clip.dataset.src = src; clip.src = src; }
   clip.currentTime = 0; tool.showModal(); clip.play().catch(() => {});
 };
 $('#tool-shut').onclick = () => tool.close();
 tool.onclick = e => { if (e.target === tool) tool.close(); };
 tool.addEventListener('close', () => clip.pause());
+/* iPhones refuse a video when the host cannot send it in parts. Then download it whole and play that. */
+clip.addEventListener('error', async () => {
+  const src = clip.dataset.src;
+  if (!src || clip.src.startsWith('blob:')) return;
+  try {
+    const url = URL.createObjectURL(await (await fetch(src)).blob());
+    if (clip.dataset.src !== src) return URL.revokeObjectURL(url);
+    clip.src = url; if (tool.open) clip.play().catch(() => {});
+  } catch { clip.dataset.src = ''; }
+});
 }
